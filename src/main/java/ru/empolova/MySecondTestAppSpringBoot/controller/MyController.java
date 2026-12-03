@@ -43,6 +43,16 @@ public class MyController {
 
         log.info("request: {}", request);
 
+        // доп. задание 2: время от получения request Сервисом 1 (systemTime,
+        // выставленный Сервисом 1) до получения модифицированного request Сервисом 2
+        try {
+            Date sentByService1 = DateTimeUtil.getCustomFormat().parse(request.getSystemTime());
+            long elapsedMs = new Date().getTime() - sentByService1.getTime();
+            log.info("time from Service 1 receive to Service 2 receive: {} ms", elapsedMs);
+        } catch (Exception e) {
+            log.warn("failed to measure elapsed time: {}", e.getMessage());
+        }
+
         Response response = Response.builder()
                 .uid(request.getUid())
                 .operationUid(request.getOperationUid())
